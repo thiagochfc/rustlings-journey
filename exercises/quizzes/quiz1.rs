@@ -11,6 +11,13 @@
 // TODO: Write a function that calculates the price of an order of apples given
 // the quantity bought.
 // fn calculate_price_of_apples(???) -> ??? { ??? }
+const QUANTITY_MINIMUM_FOR_DISCOUNT: i32 = 41;
+
+fn calculate_price_of_apples(quantity: i32) -> i32 {
+    let price = if quantity >= QUANTITY_MINIMUM_FOR_DISCOUNT { 1 } else { 2 };
+
+    quantity * price
+}
 
 fn main() {
     // You can optionally experiment here.
