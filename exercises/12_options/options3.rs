@@ -9,7 +9,17 @@ fn main() {
 
     // TODO: Fix the compiler error by adding something to this match statement.
     match optional_point {
-        Some(p) => println!("Coordinates are {},{}", p.x, p.y),
+        Some(ref p) => println!("Coordinates with ref are {},{}", p.x, p.y),
+            //^ added
+        _ => panic!("No match!"),
+    };
+
+    // OR
+    // Solution 2: Matching over a reference (`&Option`) by added `&` before
+    // `optional_point`.
+    match &optional_point {
+        //^ added
+        Some(p) => println!("Coordinates with `& are {},{}", p.x, p.y),
         _ => panic!("No match!"),
     }
 
