@@ -20,6 +20,6 @@ fn main() {
 
     let chr = get_char(&data);
     println!("{chr}");
-    
+
     string_uppercase(data);
 }

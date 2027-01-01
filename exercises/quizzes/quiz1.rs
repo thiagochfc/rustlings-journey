@@ -14,7 +14,11 @@
 const QUANTITY_MINIMUM_FOR_DISCOUNT: i32 = 41;
 
 fn calculate_price_of_apples(quantity: i32) -> i32 {
-    let price = if quantity >= QUANTITY_MINIMUM_FOR_DISCOUNT { 1 } else { 2 };
+    let price = if quantity >= QUANTITY_MINIMUM_FOR_DISCOUNT {
+        1
+    } else {
+        2
+    };
 
     quantity * price
 }

@@ -3,7 +3,7 @@
 struct ColorRegularStruct {
     red: u8,
     green: u8,
-    blue: u8
+    blue: u8,
 }
 
 /* TODO: Add the fields that the test `tuple_structs` expects */

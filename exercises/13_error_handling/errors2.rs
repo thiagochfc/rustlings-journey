@@ -24,7 +24,7 @@ fn total_cost(item_quantity: &str) -> Result<i32, ParseIntError> {
     // Added `?` to propagate the error.
     let qty = item_quantity.parse::<i32>()?;
     //                                         ^ added
-    
+
     // Equivalent to this verbose version:
     // let qty = match item_quantity.parse::<i32>() {
     //     Ok(value) => value,

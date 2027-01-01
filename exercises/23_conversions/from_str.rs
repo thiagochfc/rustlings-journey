@@ -53,7 +53,7 @@ impl FromStr for Person {
                     name: name.to_string(),
                     age,
                 })
-            },
+            }
             _ => Err(ParsePersonError::BadLen),
         }
     }

@@ -23,7 +23,7 @@ impl PositiveNonzeroInteger {
         match value.cmp(&0) {
             Ordering::Less => Err(CreationError::Negative),
             Ordering::Equal => Err(CreationError::Zero),
-            Ordering::Greater => Ok(Self (value as u64)),
+            Ordering::Greater => Ok(Self(value as u64)),
         }
     }
 }

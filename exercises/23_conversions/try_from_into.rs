@@ -38,8 +38,8 @@ impl TryFrom<(i16, i16, i16)> for Color {
         let red = convert(red)?;
         let green = convert(green)?;
         let blue = convert(blue)?;
-        
-        Ok(Color{red, green, blue})
+
+        Ok(Color { red, green, blue })
     }
 }
 

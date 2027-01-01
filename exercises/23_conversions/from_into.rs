@@ -53,11 +53,12 @@ impl From<&str> for Person {
 
         if let [name, age_str] = values.as_slice()
             && !name.is_empty()
-            && let Ok(age) = age_str.parse() {
-                Person {
-                    name: name.to_string(),
-                    age,
-                }
+            && let Ok(age) = age_str.parse()
+        {
+            Person {
+                name: name.to_string(),
+                age,
+            }
         } else {
             Person::default()
         }

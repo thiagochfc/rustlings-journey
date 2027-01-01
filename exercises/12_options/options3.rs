@@ -10,7 +10,7 @@ fn main() {
     // TODO: Fix the compiler error by adding something to this match statement.
     match optional_point {
         Some(ref p) => println!("Coordinates with ref are {},{}", p.x, p.y),
-            //^ added
+        //^ added
         _ => panic!("No match!"),
     };
 
