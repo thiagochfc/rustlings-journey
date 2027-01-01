@@ -41,7 +41,22 @@ enum ParsePersonError {
 impl FromStr for Person {
     type Err = ParsePersonError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {}
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        let mut parts = s.split(',');
+
+        match (parts.next(), parts.next(), parts.next()) {
+            (Some(""), Some(_), None) => Err(ParsePersonError::NoName),
+            (Some(name), Some(age), None) => {
+                let age = age.parse().map_err(ParsePersonError::ParseInt)?;
+
+                Ok(Person {
+                    name: name.to_string(),
+                    age,
+                })
+            },
+            _ => Err(ParsePersonError::BadLen),
+        }
+    }
 }
 
 fn main() {
