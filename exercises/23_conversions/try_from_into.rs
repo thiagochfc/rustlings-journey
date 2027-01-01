@@ -23,19 +23,34 @@ enum IntoColorError {
     IntConversion,
 }
 
+fn convert(value: i16) -> Result<u8, IntoColorError> {
+    u8::try_from(value).map_err(|_| IntoColorError::IntConversion)
+}
+
 // TODO: Tuple implementation.
 // Correct RGB color values must be integers in the 0..=255 range.
 impl TryFrom<(i16, i16, i16)> for Color {
     type Error = IntoColorError;
 
-    fn try_from(tuple: (i16, i16, i16)) -> Result<Self, Self::Error> {}
+    fn try_from(tuple: (i16, i16, i16)) -> Result<Self, Self::Error> {
+        let (red, green, blue) = tuple;
+
+        let red = convert(red)?;
+        let green = convert(green)?;
+        let blue = convert(blue)?;
+        
+        Ok(Color{red, green, blue})
+    }
 }
 
 // TODO: Array implementation.
 impl TryFrom<[i16; 3]> for Color {
     type Error = IntoColorError;
 
-    fn try_from(arr: [i16; 3]) -> Result<Self, Self::Error> {}
+    fn try_from(arr: [i16; 3]) -> Result<Self, Self::Error> {
+        let [red, green, blue] = arr;
+        Self::try_from((red, green, blue))
+    }
 }
 
 // TODO: Slice implementation.
@@ -43,7 +58,12 @@ impl TryFrom<[i16; 3]> for Color {
 impl TryFrom<&[i16]> for Color {
     type Error = IntoColorError;
 
-    fn try_from(slice: &[i16]) -> Result<Self, Self::Error> {}
+    fn try_from(slice: &[i16]) -> Result<Self, Self::Error> {
+        match slice {
+            [red, green, blue] => Self::try_from((*red, *green, *blue)),
+            _ => Err(IntoColorError::BadLen),
+        }
+    }
 }
 
 fn main() {
